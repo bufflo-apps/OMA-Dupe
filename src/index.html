@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-Dupe</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tools">
+    <button id="scanBtn" class="primary" data-i18n="scan">▶ Find duplicates</button>
+    <span class="sep"></span>
+    <label data-i18n="autoSelect">Auto-select</label>
+    <select id="keepRule">
+      <option value="oldest" data-i18n="keepOldest">Keep oldest</option>
+      <option value="newest" data-i18n="keepNewest">Keep newest</option>
+      <option value="shortest_path" data-i18n="keepShortest">Keep shortest path</option>
+    </select>
+    <button id="autoBtn" data-i18n="apply">Apply</button>
+    <button id="clearSelBtn" data-i18n="clearSel">Clear selection</button>
+    <span class="sep"></span>
+    <button id="trashBtn" class="danger" data-i18n="trash">🗑 Move selected to trash</button>
+    <input id="moveDest" type="text" data-i18n-ph="moveDestPh" placeholder="Move-to folder path">
+    <button id="moveBtn" data-i18n="move">Move selected</button>
+  </div>
+  <div class="tools right">
+    <select id="themeSel" title="Theme"></select>
+    <select id="langSel" title="Language">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <h3 data-i18n="folders">Folders to scan</h3>
+    <div class="row">
+      <input id="folderInput" type="text" data-i18n-ph="folderPh" placeholder="/home/user/Pictures">
+      <button id="addFolderBtn" data-i18n="add">Add</button>
+    </div>
+    <ul id="folderList" class="folder-list"></ul>
+    <p class="hint" data-i18n="dropHint">Drag &amp; drop folders here, or type a path.</p>
+    <label class="check"><input type="checkbox" id="includeSub" checked>
+      <span data-i18n="includeSub">Include subfolders</span></label>
+    <h3 data-i18n="mode">Duplicate rule</h3>
+    <label class="check"><input type="radio" name="mode" value="hash" checked>
+      <span data-i18n="modeHash">Same content (size + SHA-256 hash)</span></label>
+    <label class="check"><input type="radio" name="mode" value="name">
+      <span data-i18n="modeName">Same file name</span></label>
+    <label class="check disabled"><input type="radio" name="mode" value="similar" disabled>
+      <span data-i18n="modeSimilar">Similar photos (planned for a later version)</span></label>
+    <div id="summary" class="summary"></div>
+  </aside>
+
+  <section class="results">
+    <div id="statusBar" class="status" data-i18n="ready">Add folders, then press “Find duplicates”.</div>
+    <div id="groupList" class="group-list"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span id="selInfo"></span>
+  <span class="ver">omadupe-v3 · v0.3.0</span>
+</footer>
+
+<div id="progressPopup" class="popup hidden">
+  <div class="popup-box">
+    <div id="progressTitle" class="popup-title">Working…</div>
+    <div class="bar"><div id="progressBar" class="bar-fill"></div></div>
+    <div id="progressText" class="popup-text"></div>
+    <div class="popup-actions">
+      <button id="progressCancel" data-i18n="cancel">Cancel</button>
+      <button id="progressClose" class="hidden" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="demoBadge" class="demo hidden">DEMO</div>
+<script src="app.js"></script>
+</body>
+</html>

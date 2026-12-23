@@ -1,0 +1,50 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "dupeGuru-style duplicate finder: folders/options left, duplicate groups right, keep-copy highlighted. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "Add folders by path or drag & drop, include-subfolders option",
+        "Find duplicates by same content (size + SHA-256 hash) or same file name",
+        "Group results with wasted space and total space you can free",
+        "Auto-select rules: keep oldest / newest / shortest path",
+        "Move selected to trash (no permanent delete) or to a folder, progress popup + cancel",
+        "Similar-photo finding planned for a later version",
+        "Common progress status window: job name, current item, % + bar, done/total count and elapsed time while working; completion notice with Close button, error notice on failure. Unknown totals show an animated indeterminate bar (no fake %)."
+      ],
+      "github": "",
+      "id": "omadupe",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Dupe. v1 core only. PC build/run not yet confirmed.",
+      "name": "OMA-Dupe",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-22",
+          "memo": "",
+          "note": "First version: folder scan (subfolders), hash/name duplicate groups, keep-copy highlight, auto-select rules, trash/move with progress popup, wasted-space summary, 10 themes, EN/KO.",
+          "status": "",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "note": "Common progress status: scan/hash/trash/move popup shows % + count + current file + elapsed; unknown totals use an indeterminate bar instead of a fake 30%; Done/Cancelled/Failed titles are distinct.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Dupe (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omadupe"
+    }
+  ]
+}
